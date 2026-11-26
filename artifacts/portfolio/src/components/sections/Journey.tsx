@@ -1,77 +1,142 @@
 import { motion } from "framer-motion";
+import { Play, CheckCircle2 } from "lucide-react";
 
-const timeline = [
+const episodes = [
   {
-    year: "The Spark",
+    episode: "EP. 01",
+    year: "Origin",
+    duration: "The Spark",
     title: "Pure Curiosity",
     description: "It started with dismantling computers and writing simple scripts. The screen was a canvas, and code was the brush.",
+    status: "Watched",
   },
   {
-    year: "Chapter 1",
+    episode: "EP. 02",
+    year: "Season 1",
+    duration: "Crafting Identity",
     title: "Graphic Designer",
-    description: "Learned the rules of visual communication. Mastered typography, color theory, and layout to craft compelling brand identities.",
+    description: "Learned the fundamental rules of visual communication. Mastered typography, color psychology, and layout systems to craft brand identities.",
+    status: "Watched",
   },
   {
-    year: "Chapter 2",
+    episode: "EP. 03",
+    year: "Season 2",
+    duration: "Interface Logic",
     title: "Responsive Web Design",
-    description: "Bridging visual arts and logic. Mastered modern CSS grids, flexbox, and mobile-first layouts to deliver pixel-perfect responsive interfaces.",
+    description: "Bridging visual artistry with code. Mastered modern CSS grids, flexbox, and mobile-first layouts to deliver pixel-perfect responsive interfaces.",
+    status: "Watched",
   },
   {
-    year: "Chapter 3",
+    episode: "EP. 04",
+    year: "Season 3",
+    duration: "Scaling Impact",
     title: "Digital Marketer",
-    description: "Translated visual appeal into measurable growth. Orchestrated campaigns, analyzed data, and drove audience engagement.",
+    description: "Translated visual appeal into measurable growth. Orchestrated high-converting campaigns, analyzed data funnels, and scaled client reach.",
+    status: "Watched",
   },
   {
-    year: "Chapter 4",
+    episode: "EP. 05",
+    year: "Season 4",
+    duration: "Engineering Startups",
     title: "MVP Developer",
-    description: "Bridged the gap between design and functionality. Built robust, scalable minimum viable products for ambitious startups.",
+    description: "Bridged the gap between design and functionality. Built robust, scalable minimum viable products and web apps for ambitious founders.",
+    status: "Watched",
   },
   {
-    year: "Chapter 5",
+    episode: "EP. 06",
+    year: "Season 5",
+    duration: "Community Impact",
     title: "Career Advisor",
-    description: "Giving back to the community. Guiding the next generation of freelancers and creators to find their path in the digital world.",
+    description: "Giving back to the community. Mentoring the next generation of freelancers, designers, and developers to thrive internationally.",
+    status: "Watched",
   },
   {
-    year: "Present",
+    episode: "EP. 07",
+    year: "Current Season",
+    duration: "Now Streaming",
     title: "Working Full Time Remotely",
     description: "Engineering and scaling client products globally. Designing clean interfaces, writing modular code, and collaborating with cross-functional teams anywhere.",
+    status: "Now Playing",
   },
 ];
 
 export function Journey() {
   return (
-    <section className="py-24 bg-neutral-950 relative border-t border-white/5" id="journey">
-      <div className="container px-4 md:px-6 mx-auto max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4">The <span className="text-primary italic">Journey</span></h2>
-          <p className="text-muted-foreground">An evolution of craft and purpose.</p>
-        </motion.div>
+    <section className="py-20 bg-[#141414] relative border-t border-neutral-800" id="journey">
+      <div className="container px-4 md:px-8 mx-auto max-w-5xl">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-neutral-800 gap-4">
+          <div>
+            <span className="text-[#E50914] text-xs font-extrabold uppercase tracking-widest">
+              Season Timeline
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Episodes: The Journey
+            </h2>
+          </div>
+          <div className="text-sm text-neutral-400">
+            Series: <span className="text-white font-semibold">Zunaid Islam</span> · 7 Episodes
+          </div>
+        </div>
 
-        <div className="relative border-l border-white/10 ml-4 md:ml-0 md:mx-auto">
-          {timeline.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="mb-12 relative pl-8 md:pl-0 md:w-1/2 md:even:ml-auto md:odd:mr-auto md:even:pl-12 md:odd:pr-12 md:odd:text-right group"
-            >
-              <div className="absolute left-[-5px] md:left-auto md:right-[-5px] md:group-even:left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(255,44,44,0.8)]" />
-              
-              <div className="flex flex-col">
-                <span className="text-primary text-sm font-bold tracking-wider uppercase mb-1">{item.year}</span>
-                <h3 className="text-xl md:text-2xl font-serif font-bold mb-2 text-white">{item.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{item.description}</p>
-              </div>
-            </motion.div>
-          ))}
+        {/* Netflix Episode List Style */}
+        <div className="flex flex-col divide-y divide-neutral-800/80">
+          {episodes.map((ep, idx) => {
+            const isCurrent = ep.status === "Now Playing";
+
+            return (
+              <motion.div
+                key={ep.episode}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className={`py-6 px-4 md:px-6 rounded-md transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 group ${
+                  isCurrent ? "bg-neutral-900/60 border border-[#E50914]/40" : "hover:bg-neutral-900/40"
+                }`}
+              >
+                <div className="flex items-start md:items-center gap-4">
+                  {/* Episode Number or Play Icon */}
+                  <div className="flex-shrink-0 w-12 text-center">
+                    <span className="text-xl md:text-2xl font-black text-neutral-500 group-hover:text-white transition-colors">
+                      {idx + 1}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-bold text-[#E50914]">{ep.episode}</span>
+                      <span className="text-neutral-500 text-xs">·</span>
+                      <span className="text-neutral-400 text-xs">{ep.duration}</span>
+                      {isCurrent && (
+                        <span className="ml-2 bg-[#E50914] text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse">
+                          LIVE
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-[#E50914] transition-colors">
+                      {ep.title}
+                    </h3>
+                    <p className="text-sm text-neutral-400 max-w-2xl mt-1 leading-relaxed">
+                      {ep.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-end md:justify-center self-end md:self-center gap-3">
+                  <span className="text-xs font-semibold text-neutral-400 group-hover:text-neutral-200">
+                    {ep.year}
+                  </span>
+                  <div className={`w-8 h-8 rounded-full border flex items-center justify-center ${
+                    isCurrent 
+                      ? "border-[#E50914] bg-[#E50914] text-white" 
+                      : "border-neutral-600 bg-neutral-800 text-neutral-300 group-hover:border-white group-hover:text-white"
+                  }`}>
+                    {isCurrent ? <Play className="w-3.5 h-3.5 fill-white" /> : <CheckCircle2 className="w-4 h-4 text-neutral-400" />}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
