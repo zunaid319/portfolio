@@ -17,12 +17,28 @@ interface Category {
 
 const categories: Category[] = [
   {
+    id: "web3",
+    name: "Blockchain & Web3",
+    icon: Layers,
+    items: [
+      { name: "Prediction Market Platforms", type: "capability", important: true },
+      { name: "Wallet Connectivity & Multi-Chain UX", type: "capability", important: true },
+      { name: "Smart Contract Ecosystem Integration", type: "capability" },
+      { name: "Ethereum", type: "tech" },
+      { name: "Solidity", type: "tech" },
+      { name: "Polygon", type: "tech" },
+      { name: "Solana", type: "tech" },
+      { name: "Ethers.js / Viem", type: "tool" },
+      { name: "WalletConnect", type: "tool" },
+      { name: "MetaMask", type: "tool" },
+    ]
+  },
+  {
     id: "web-tech",
     name: "Web & Tech",
     icon: Terminal,
     items: [
       { name: "AI-Assisted Web Development", type: "capability", important: true },
-      { name: "Vibe Coding", type: "capability", important: true },
       { name: "HTML & CSS", type: "tech" },
       { name: "Bootstrap", type: "tech" },
       { name: "WordPress & Elementor", type: "capability" },
@@ -65,14 +81,9 @@ const categories: Category[] = [
     name: "Graphic Design",
     icon: Palette,
     items: [
-      { name: "6+ Years of Graphic Design", type: "capability", important: true },
-      { name: "Line-Art Illustration", type: "capability" },
-      { name: "User Manual Design", type: "capability" },
-      { name: "Menu Design", type: "capability" },
-      { name: "Logo & Vector Design", type: "capability" },
-      { name: "Branding & Visual Identity", type: "capability", important: true },
-      { name: "Website Visual Design", type: "capability", important: true },
-      { name: "Marketing Creatives", type: "capability" }
+      { name: "Brand & Visual Identity", type: "capability", important: true },
+      { name: "Website Design", type: "capability", important: true },
+      { name: "Motion Graphics", type: "capability" },
     ]
   },
   {
@@ -137,174 +148,126 @@ export function Skills() {
   }, [activeCategory]);
 
   return (
-    <section className="py-24 bg-black relative border-t border-white/5" id="skills">
-      {/* Subtle Background Glow */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
-
-      <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
+    <section className="py-24 bg-white px-4 sm:px-6" id="skills">
+      <div className="mx-auto max-w-6xl">
         
         {/* Title Block */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4">
-            My <span className="text-primary italic">Arsenal</span>
-          </h2>
-          <p className="text-muted-foreground text-sm uppercase tracking-widest max-w-xl mx-auto mb-6">
-            Disciplines, frameworks, and intelligence pipelines.
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p
+            className="text-sm font-medium text-[#666666] mb-2"
+            style={{ fontFamily: "'Instrument Sans', sans-serif" }}
+          >
+            Capabilities
           </p>
-          <div className="inline-block border border-white/10 bg-neutral-900/40 px-6 py-3 rounded-full text-xs font-semibold text-neutral-300">
-            “I don't just use tools. I combine them to turn ideas into digital products.”
-          </div>
-        </motion.div>
-
-        {/* UX Storytelling: Process Pipeline */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-20 bg-neutral-900/30 border border-white/5 p-6 rounded-2xl hidden md:block"
-        >
-          <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-6 text-center">
-            Complete Product Lifecycle Pipeline
-          </h3>
-          <div className="grid grid-cols-7 gap-2 relative">
-            {pipelineSteps.map((step, idx) => (
-              <div key={step.label} className="flex flex-col items-center text-center relative group">
-                {idx < pipelineSteps.length - 1 && (
-                  <div className="absolute top-4 right-[-50%] w-full h-[1px] bg-gradient-to-r from-primary/30 to-transparent z-0" />
-                )}
-                <div className="w-8 h-8 rounded-full border border-white/10 bg-neutral-950 flex items-center justify-center text-xs font-bold text-neutral-400 group-hover:border-primary group-hover:text-primary z-10 transition-colors">
-                  {idx + 1}
-                </div>
-                <span className="text-sm font-bold mt-3 text-white group-hover:text-primary transition-colors">{step.label}</span>
-                <span className="text-[10px] text-neutral-500 mt-1 max-w-[110px] leading-tight">{step.desc}</span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Main Interface Layout */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Tabs Menu Column */}
-          <div className="lg:col-span-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 scrollbar-none shrink-0 border-b lg:border-b-0 border-white/5">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
-              const isActive = activeTab === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveTab(cat.id)}
-                  className={`w-full text-left px-5 py-4 border rounded-none transition-all flex items-center gap-4 shrink-0 cursor-pointer ${
-                    isActive
-                      ? "bg-neutral-900/60 border-primary text-white shadow-lg shadow-primary/5"
-                      : "border-white/5 bg-transparent text-neutral-400 hover:bg-neutral-900/20 hover:text-white"
-                  }`}
-                >
-                  <Icon className={`w-5 h-5 ${isActive ? "text-primary" : "text-neutral-500"}`} />
-                  <span className="font-serif font-bold text-sm tracking-wider uppercase whitespace-nowrap lg:whitespace-normal">
-                    {cat.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Dynamic Content Display Column */}
-          <div className="lg:col-span-8 min-h-[400px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-8 bg-neutral-900/10 border border-white/5 p-8"
-              >
-                {/* Header within active view */}
-                <div className="border-b border-white/5 pb-4">
-                  <span className="text-[10px] font-bold tracking-widest text-primary uppercase block mb-1">Active Kit</span>
-                  <h3 className="text-2xl font-serif font-bold text-white uppercase">{activeCategory.name}</h3>
-                </div>
-
-                {/* Grid Split: Capabilities, Tech, and Tools */}
-                <div className="grid md:grid-cols-2 gap-8">
-                  {/* Capabilities Column */}
-                  {groupedItems.capabilities.length > 0 && (
-                    <div className="space-y-4">
-                      <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider border-l-2 border-primary pl-2.5">
-                        Capabilities & Strategies
-                      </h4>
-                      <ul className="space-y-3">
-                        {groupedItems.capabilities.map((item) => (
-                          <li
-                            key={item.name}
-                            className="bg-primary/5 border-primary/20 text-white font-bold flex items-start gap-3 p-3 rounded-lg border text-sm transition-all"
-                          >
-                            <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
-                            <span>{item.name}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Tech and Tools Stack Column */}
-                  {(groupedItems.technologies.length > 0 || groupedItems.tools.length > 0) && (
-                    <div className="space-y-6">
-                      {/* Technologies Section */}
-                      {groupedItems.technologies.length > 0 && (
-                        <div className="space-y-3">
-                          <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider border-l-2 border-primary pl-2.5">
-                            Technologies
-                          </h4>
-                          <div className="flex flex-wrap gap-2">
-                            {groupedItems.technologies.map((item) => (
-                              <span
-                                key={item.name}
-                                className="bg-primary/5 border-primary/30 text-primary font-bold px-3 py-1.5 text-xs border tracking-wide"
-                              >
-                                {item.name}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Tools Section */}
-                      {groupedItems.tools.length > 0 && (
-                        <div className="space-y-3">
-                          <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider border-l-2 border-primary pl-2.5">
-                            Tools & Copilots
-                          </h4>
-                          <div className="flex flex-wrap gap-2">
-                            {groupedItems.tools.map((item) => (
-                              <span
-                                key={item.name}
-                                className="bg-primary/5 border-primary/30 text-primary font-bold px-3 py-1.5 text-xs border tracking-wide"
-                              >
-                                {item.name}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
+          <h2
+            className="text-[32px] sm:text-[44px] md:text-[52px] font-bold text-[#0D0F17] leading-[1.05] tracking-[-0.035em] mb-3"
+            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+          >
+            Tools &amp; Capabilities
+          </h2>
+          <p
+            className="text-[15px] text-[#666666]"
+            style={{ fontFamily: "'Instrument Sans', sans-serif" }}
+          >
+            The disciplines, technologies, and AI copilots I use to take products from idea to launch.
+          </p>
         </div>
 
+        {/* Category Pill Tabs */}
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {categories.map((cat) => {
+            const Icon = cat.icon;
+            const isActive = activeTab === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveTab(cat.id)}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-[#0D0F17] text-white"
+                    : "bg-[#F7F7F7] text-[#666666] hover:text-[#0D0F17]"
+                }`}
+                style={{ fontFamily: "'Instrument Sans', sans-serif" }}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{cat.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Category Card */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            className="bg-[#F7F7F7] rounded-[24px] p-6 sm:p-10"
+          >
+            <div className="grid md:grid-cols-2 gap-8">
+              {groupedItems.capabilities.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-xs font-semibold text-[#666666] uppercase tracking-wider">
+                    Capabilities &amp; Strategies
+                  </h3>
+                  <ul className="space-y-2.5">
+                    {groupedItems.capabilities.map((item) => (
+                      <li
+                        key={item.name}
+                        className="bg-white text-[#0D0F17] font-medium flex items-center gap-3 px-4 py-3 rounded-[14px] text-sm"
+                      >
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#0D0F17]" />
+                        <span>{item.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {(groupedItems.technologies.length > 0 || groupedItems.tools.length > 0) && (
+                <div className="space-y-6">
+                  {groupedItems.technologies.length > 0 && (
+                    <div className="space-y-3">
+                      <h3 className="text-xs font-semibold text-[#666666] uppercase tracking-wider">
+                        Technologies
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {groupedItems.technologies.map((item) => (
+                          <span
+                            key={item.name}
+                            className="bg-white text-[#0D0F17] font-medium px-3.5 py-1.5 rounded-full text-xs"
+                          >
+                            {item.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {groupedItems.tools.length > 0 && (
+                    <div className="space-y-3">
+                      <h3 className="text-xs font-semibold text-[#666666] uppercase tracking-wider">
+                        Tools &amp; Copilots
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {groupedItems.tools.map((item) => (
+                          <span
+                            key={item.name}
+                            className="bg-white text-[#0D0F17] font-medium px-3.5 py-1.5 rounded-full text-xs"
+                          >
+                            {item.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

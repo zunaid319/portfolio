@@ -4,9 +4,11 @@ import { Journey } from "@/components/sections/Journey";
 import { Skills } from "@/components/sections/Skills";
 import { TechLogos } from "@/components/sections/TechLogos";
 import { Projects } from "@/components/sections/Projects";
+import { OddslynFeatured } from "@/components/sections/OddslynFeatured";
+import { HowIWork } from "@/components/sections/HowIWork";
+import { WaysToWork } from "@/components/sections/WaysToWork";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CareerAdvisor } from "@/components/sections/CareerAdvisor";
-import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
@@ -17,10 +19,12 @@ export default function Home() {
       <Journey />
       <Skills />
       <TechLogos />
+      <OddslynFeatured />
       <Projects />
+      <HowIWork />
+      <WaysToWork />
       <Testimonials />
       <CareerAdvisor />
-      <Contact />
       <Footer />
     </div>
   );

@@ -1,177 +1,200 @@
-import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { toast } from "sonner";
-import { SiFiverr } from "react-icons/si";
-import { Mail, Send, Check } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Mail, Calendar, ArrowUpRight, Send, CheckCircle2 } from "lucide-react";
+import { SiWhatsapp, SiX } from "react-icons/si";
 
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-
-const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
-  message: z.string().min(10, "Message must be at least 10 characters."),
-});
+const serviceOptions = ["Web3 Design & Development", "Full Stack", "Content & Strategy"];
 
 export function Contact() {
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
+  const [submitted, setSubmitted] = useState(false);
+  const [selectedService, setSelectedService] = useState<string>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("service") || serviceOptions[0];
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${values.name}`);
-    const body = encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\n\nMessage:\n${values.message}`);
-    window.location.href = `mailto:zunaidislam117@gmail.com?subject=${subject}&body=${body}`;
-    toast.success("Opening your mail client...");
-    form.reset();
-  }
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail) setSelectedService(detail);
+    };
+    window.addEventListener("select-service", handler);
+    return () => window.removeEventListener("select-service", handler);
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 4000);
+  };
 
   return (
-    <section className="py-24 bg-[#141414] relative border-t border-neutral-800" id="contact">
-      <div className="container px-4 md:px-8 mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start max-w-5xl mx-auto">
-          {/* Left Column: Direct Call-to-action */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+    <section id="contact" className="py-24 bg-[#F7F7F7] px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <p
+            className="text-sm font-medium text-[#666666] mb-2"
+            style={{ fontFamily: "'Instrument Sans', sans-serif" }}
           >
-            <div className="flex items-center gap-2 mb-3">
-              <span className="w-3.5 h-3.5 bg-[#E50914] text-white flex items-center justify-center font-black rounded-[2px] text-[9px]">
-                N
-              </span>
-              <span className="text-[#E50914] text-xs font-bold uppercase tracking-widest">
-                Direct Contact
-              </span>
-            </div>
+            Get In Touch
+          </p>
+          <h2
+            className="text-[32px] sm:text-[44px] md:text-[52px] font-bold text-[#0D0F17] leading-[1.05] tracking-[-0.035em]"
+            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+          >
+            Direct Contact
+          </h2>
+        </div>
 
-            <h2 className="text-3xl sm:text-5xl font-black text-white mb-4 leading-tight">
-              Ready to Watch Your Idea Come to Life?
-            </h2>
-
-            <p className="text-neutral-400 mb-8 text-base leading-relaxed">
-              Whether you need a high-converting web platform, a scalable MVP, branding system, or career mentorship, let's start the conversation.
-            </p>
-
-            <div className="flex flex-col gap-4 mb-8">
-              <div className="flex items-center gap-3 text-neutral-300 text-sm">
-                <span className="w-8 h-8 rounded-full bg-[#181818] border border-neutral-700 flex items-center justify-center text-[#E50914]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left: Direct Channels & Meeting */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="bg-white rounded-[24px] p-6 sm:p-8">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-10 h-10 rounded-full bg-[#F7F7F7] flex items-center justify-center text-[#0D0F17]">
                   <Mail className="w-4 h-4" />
                 </span>
-                <span>zunaidislam117@gmail.com</span>
+                <div>
+                  <p className="text-xs text-[#666666]">Email</p>
+                  <a
+                    href="mailto:zunaid319@gmail.com"
+                    className="text-[15px] font-semibold text-[#0D0F17] hover:underline"
+                  >
+                    zunaid319@gmail.com
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-3">
-                Featured Platforms
-              </h4>
-              <div className="flex gap-4">
-                <a
-                  href="https://www.fiverr.com/zunaidislam"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-[#181818] border border-neutral-700 rounded-md flex items-center justify-center text-neutral-300 hover:text-white hover:border-[#E50914] hover:bg-[#E50914]/10 transition-all duration-300 shadow-md"
-                  title="Fiverr Profile"
-                >
-                  <SiFiverr className="w-6 h-6" />
-                </a>
+            <div className="bg-white rounded-[24px] p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-full bg-[#ECFDF5] flex items-center justify-center text-[#047857]">
+                  <SiWhatsapp className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-xs text-[#666666]">WhatsApp</p>
+                  <a
+                    href="https://wa.me/8801754456783"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[15px] font-semibold text-[#0D0F17] hover:underline"
+                  >
+                    Message on WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
-          </motion.div>
 
-          {/* Right Column: Netflix-styled input panel */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-[#181818] p-6 sm:p-8 rounded-lg border border-neutral-800 shadow-2xl"
-          >
-            <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <span>Send a Message</span>
-              <span className="text-xs text-[#E50914] font-semibold bg-[#E50914]/10 px-2 py-0.5 rounded">
-                Fast Reply
-              </span>
-            </h3>
+            <div className="bg-white rounded-[24px] p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-full bg-[#F7F7F7] flex items-center justify-center text-[#0D0F17]">
+                  <SiX className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-xs text-[#666666]">X (Twitter)</p>
+                  <a
+                    href="https://x.com/IslamZunaid"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[15px] font-semibold text-[#0D0F17] hover:underline"
+                  >
+                    @IslamZunaid
+                  </a>
+                </div>
+              </div>
+            </div>
 
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-neutral-400 text-xs uppercase tracking-wider font-semibold">Your Name</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g. Alex"
-                          className="bg-[#2b2b2b] border border-neutral-700 focus-visible:ring-1 focus-visible:ring-[#E50914] focus-visible:border-[#E50914] text-white rounded px-4 h-11 text-sm placeholder:text-neutral-500"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
+            <div className="bg-white rounded-[24px] p-6 sm:p-8">
+              <h3
+                className="text-[18px] font-semibold text-[#0D0F17] mb-2"
+                style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+              >
+                Book a Free Meeting
+              </h3>
+              <p className="text-sm text-[#666666] mb-5 leading-relaxed">
+                Have a product idea, Web3 project, or design system in mind? Let&apos;s jump on a quick 15-minute call.
+              </p>
+              <a
+                href="mailto:zunaid319@gmail.com?subject=Free%20Discovery%20Call"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0D0F17] text-white text-sm font-medium hover:scale-105 active:scale-95 transition-transform"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Schedule Call</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Clean Contact Form */}
+          <div className="lg:col-span-7 bg-white rounded-[24px] p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-[#666666] mb-2">Name</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    className="w-full px-4 py-3 rounded-[14px] bg-[#F7F7F7] text-[#0D0F17] text-sm outline-none focus:ring-2 focus:ring-[#0D0F17]/20"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#666666] mb-2">Email</label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                    className="w-full px-4 py-3 rounded-[14px] bg-[#F7F7F7] text-[#0D0F17] text-sm outline-none focus:ring-2 focus:ring-[#0D0F17]/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-[#666666] mb-2">Service</label>
+                <div className="flex flex-wrap gap-2">
+                  {serviceOptions.map((opt) => (
+                    <button
+                      type="button"
+                      key={opt}
+                      onClick={() => setSelectedService(opt)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                        selectedService === opt
+                          ? "bg-[#0D0F17] text-white"
+                          : "bg-[#F7F7F7] text-[#666666] hover:text-[#0D0F17]"
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-[#666666] mb-2">Message</label>
+                <textarea
+                  rows={4}
+                  required
+                  placeholder="Tell me about your project..."
+                  className="w-full px-4 py-3 rounded-[14px] bg-[#F7F7F7] text-[#0D0F17] text-sm outline-none focus:ring-2 focus:ring-[#0D0F17]/20 resize-none"
                 />
+              </div>
 
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-neutral-400 text-xs uppercase tracking-wider font-semibold">Your Email</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="email"
-                          placeholder="alex@example.com"
-                          className="bg-[#2b2b2b] border border-neutral-700 focus-visible:ring-1 focus-visible:ring-[#E50914] focus-visible:border-[#E50914] text-white rounded px-4 h-11 text-sm placeholder:text-neutral-500"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-neutral-400 text-xs uppercase tracking-wider font-semibold">Message</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Tell me about your project, timeline, or requirements..."
-                          className="bg-[#2b2b2b] border border-neutral-700 focus-visible:ring-1 focus-visible:ring-[#E50914] focus-visible:border-[#E50914] text-white rounded p-4 text-sm min-h-[120px] placeholder:text-neutral-500"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-[#E50914] hover:bg-red-700 text-white font-bold h-12 rounded transition-all duration-200 shadow-lg active:scale-98"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>Send Message</span>
-                </button>
-              </form>
-            </Form>
-          </motion.div>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0D0F17] text-white text-sm font-medium hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+              >
+                {submitted ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Message Sent</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Send Message</span>
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>

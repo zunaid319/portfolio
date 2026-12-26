@@ -1,139 +1,166 @@
 import { motion } from "framer-motion";
-import { Play, Info, Flame, Award, Volume2, VolumeX } from "lucide-react";
-import { useState } from "react";
-import profileImg from "../../assets/profile.jpg";
+import { useState, useEffect } from "react";
+import { Code2, Cpu, Layers, Calendar } from "lucide-react";
+
+const focusAreas = [
+  {
+    id: "web3",
+    label: "Web3 & Blockchain",
+    icon: Layers,
+    bg: "bg-[#F3F0FE]",
+    text: "text-[#6D28D9]",
+    tagline:
+      "Building decentralized products and prediction-market platforms like Oddslyn, spanning frontend architecture, wallet connectivity, and multi-chain integrations.",
+  },
+  {
+    id: "product",
+    label: "Digital Product Developer",
+    icon: Cpu,
+    bg: "bg-[#EEF6FF]",
+    text: "text-[#1D4ED8]",
+    tagline:
+      "Turning ideas into functional digital products, from prototypes and MVPs to scalable web apps using AI-assisted development and UI/UX thinking.",
+  },
+  {
+    id: "uiux",
+    label: "UI/UX & Brand Systems",
+    icon: Code2,
+    bg: "bg-[#ECFDF5]",
+    text: "text-[#047857]",
+    tagline:
+      "Bridging 6+ years of visual design, digital branding, and e-commerce strategy with modern frontend engineering.",
+  },
+];
 
 export function Hero() {
-  const [muted, setMuted] = useState(true);
+  const [activeTab, setActiveTab] = useState(focusAreas[0].id);
+  const [pupilOffset, setPupilOffset] = useState({ x: 0, y: 0 });
+  const current = focusAreas.find((f) => f.id === activeTab) || focusAreas[0];
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const x = ((e.clientX / window.innerWidth) - 0.5) * 14;
+      const y = ((e.clientY / window.innerHeight) - 0.5) * 10;
+      setPupilOffset({ x, y });
+    };
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   return (
-    <section id="hero" className="relative min-h-[90vh] md:min-h-screen flex items-end md:items-center overflow-hidden pb-20 pt-28 md:pt-0 bg-[#141414]">
-      {/* Background Billboard Art with Netflix Gradient Overlays */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none">
-        {/* Billboard Image Layer */}
-        <div className="absolute right-0 top-0 w-full lg:w-3/5 h-full opacity-60 lg:opacity-75 overflow-hidden">
-          <img
-            src={profileImg}
-            alt="Featured Creator"
-            className="w-full h-full object-cover object-top filter brightness-90 contrast-105"
-          />
-        </div>
-
-        {/* Netflix Vignette / Gradient overlays */}
-        {/* Left-to-right fade for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/90 lg:via-[#141414]/70 to-transparent" />
-        {/* Bottom-to-top dark fade for seamless carousel transition */}
-        <div className="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-[#141414] via-[#141414]/70 to-transparent" />
-        {/* Top-to-bottom dark fade for header clearance */}
-        <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-black/80 to-transparent" />
-      </div>
-
-      <div className="container relative z-10 px-4 md:px-8 mx-auto">
-        <div className="max-w-2xl text-left">
-          {/* Netflix "ORIGINAL / SERIES" badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-2 mb-3"
-          >
-            <span className="text-[#E50914] font-extrabold text-xs md:text-sm tracking-[0.25em] uppercase flex items-center gap-1.5">
-              <span className="w-4 h-4 bg-[#E50914] text-white flex items-center justify-center font-black rounded-[2px] text-[10px]">
-                N
-              </span>
-              ORIGINAL PORTFOLIO
-            </span>
-          </motion.div>
-
-          {/* Cinematic Title / Hook */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4 leading-[1.05]"
-          >
-            A BOY WHO SAW <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E50914] to-red-600 drop-shadow-[0_4px_16px_rgba(229,9,20,0.5)]">
-              MAGIC
-            </span>{" "}
-            INSIDE CODE.
-          </motion.h1>
-
-          {/* Ranking & Match metadata pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap items-center gap-3 text-xs md:text-sm mb-4 font-semibold"
-          >
-            <span className="text-[#46d369] font-bold">99% Match</span>
-            <span className="border border-neutral-600 px-1.5 py-0.5 rounded text-neutral-300 text-xs">
-              HD
-            </span>
-            <span className="border border-neutral-600 px-1.5 py-0.5 rounded text-neutral-300 text-xs">
-              ULTRA 4K
-            </span>
-            <span className="text-neutral-400">2026</span>
-            <span className="flex items-center gap-1 text-white bg-[#E50914]/20 border border-[#E50914]/40 px-2 py-0.5 rounded text-xs">
-              <Flame className="w-3.5 h-3.5 text-[#E50914]" />
-              #1 in Creative Tech & Development
-            </span>
-          </motion.div>
-
-          {/* Logline / Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="text-sm md:text-base lg:text-lg text-neutral-300 mb-8 leading-relaxed max-w-xl font-normal drop-shadow-md"
-          >
-            What began as late-night curiosity evolved into a 6+ year career crafting high-performance web products, scalable MVPs, viral visual systems, and empowering 500+ creators.
-          </motion.p>
-
-          {/* Netflix Play & More Info Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="flex items-center gap-4 flex-wrap"
-          >
-            {/* Play Button */}
-            <button
-              onClick={() => {
-                document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="flex items-center justify-center gap-2.5 bg-white text-black hover:bg-neutral-200 px-6 sm:px-8 py-3 rounded-md font-bold text-sm sm:text-base transition-all duration-200 shadow-lg hover:scale-105 active:scale-95"
-            >
-              <Play className="w-5 h-5 fill-black" />
-              <span>Watch Projects</span>
-            </button>
-
-            {/* More Info Button */}
-            <button
-              onClick={() => {
-                document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="flex items-center justify-center gap-2 bg-neutral-600/70 hover:bg-neutral-600/90 text-white px-6 sm:px-7 py-3 rounded-md font-semibold text-sm sm:text-base backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95"
-            >
-              <Info className="w-5 h-5" />
-              <span>Episodes & Journey</span>
-            </button>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Maturity Rating Pill & Mute Button on bottom right (Netflix style) */}
-      <div className="absolute right-0 bottom-16 z-20 hidden md:flex items-center gap-3">
-        <button
-          onClick={() => setMuted(!muted)}
-          className="w-10 h-10 rounded-full border border-neutral-500/60 bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:border-white transition-colors"
-          title="Toggle Ambient Audio"
+    <section
+      id="hero"
+      className="min-h-[88vh] flex flex-col items-center justify-between bg-white px-4 sm:px-6 pt-28 pb-0 text-center"
+    >
+      <div className="max-w-4xl mx-auto flex flex-col items-center">
+        {/* Greeting */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-2 text-[16px] sm:text-[18px] text-[#666666] mb-6"
+          style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
         >
-          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#E50914]" />}
-        </button>
-        <div className="bg-[#141414]/80 border-l-2 border-neutral-400 pl-3 pr-6 py-1.5 text-xs font-bold text-neutral-300">
-          PRO · 6+ YRS
-        </div>
+          <span className="inline-block hover:rotate-12 hover:scale-110 transition-transform cursor-default">
+            👋
+          </span>
+          <span>Assalamu Alaikum</span>
+        </motion.div>
+
+        {/* Oversized Display H1 */}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-[#0D0F17] tracking-[-0.05em] mb-8 select-none"
+          style={{
+            fontFamily: "'Bricolage Grotesque', sans-serif",
+            fontSize: "clamp(42px, 9.5vw, 112px)",
+            lineHeight: "clamp(48px, 10vw, 116px)",
+          }}
+        >
+          <span className="font-medium">I&apos;m </span>
+          <span className="font-bold">Zunaid</span>
+        </motion.h1>
+
+        {/* Interactive Focus-Area Pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex flex-wrap items-center justify-center gap-3 mb-6"
+        >
+          {focusAreas.map((area) => {
+            const Icon = area.icon;
+            const isActive = area.id === activeTab;
+            return (
+              <button
+                key={area.id}
+                onClick={() => setActiveTab(area.id)}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[15px] font-medium transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? `${area.bg} ${area.text} scale-105`
+                    : "bg-[#F7F7F7] text-[#666666] hover:text-[#0D0F17]"
+                }`}
+                style={{ fontFamily: "'Instrument Sans', sans-serif" }}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{area.label}</span>
+              </button>
+            );
+          })}
+        </motion.div>
+
+        {/* Dynamic Tagline */}
+        <motion.p
+          key={current.id}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="max-w-2xl text-[16px] sm:text-[18px] text-[#666666] leading-[150%] mb-10"
+          style={{ fontFamily: "'Instrument Sans', sans-serif" }}
+        >
+          {current.tagline}
+        </motion.p>
+
+        {/* Primary Pill CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <a
+            href="/contact"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0D0F17] text-white text-[15px] font-medium hover:scale-105 active:scale-95 transition-transform"
+            style={{ fontFamily: "'Instrument Sans', sans-serif" }}
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Book a Free Meeting</span>
+          </a>
+        </motion.div>
+      </div>
+
+      {/* Interactive Cursor-Following Eyes (Peeking over bottom edge) */}
+      <div className="relative w-full h-[66px] sm:h-[98px] md:h-[110px] pt-1 mt-10 flex items-start justify-center gap-4 sm:gap-6 md:gap-8 overflow-hidden select-none">
+        {[0, 1].map((eye) => (
+          <div
+            key={eye}
+            className="w-28 h-28 sm:w-44 sm:h-44 md:w-[195px] md:h-[195px] rounded-full bg-white border-[1.5px] border-[#0D0F17] flex items-center justify-center overflow-hidden shrink-0"
+          >
+            <div
+              className="relative w-[62%] h-[62%] rounded-full bg-[#0D0F17] transition-transform duration-200 ease-out"
+              style={{
+                transform: `translate3d(${pupilOffset.x * 1.4}px, ${pupilOffset.y * 1.2}px, 0)`,
+              }}
+            >
+              <div
+                className={`absolute w-[20%] h-[20%] rounded-full bg-white top-[33%] ${
+                  eye === 0 ? "right-[11%]" : "left-[11%]"
+                }`}
+              />
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
