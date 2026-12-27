@@ -106,8 +106,8 @@ export function Projects() {
         </div>
       </div>
 
-      {/* Bottom Pill CTA & SellAnyCode Badge */}
-      <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+      {/* Bottom Pill CTA */}
+      <div className="mt-12 text-center">
         <a
           href="https://github.com"
           target="_blank"
@@ -117,19 +117,6 @@ export function Projects() {
         >
           <span>View More on GitHub</span>
           <ArrowUpRight className="w-4 h-4" />
-        </a>
-        <a
-          href="https://www.sellanycode.com/profile/42362/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:scale-105 active:scale-95 transition-transform"
-        >
-          <img
-            src="https://www.sellanycode.com/images/badge/available-on-sellanycode-light.svg"
-            alt="Get my source codes on SellAnyCode"
-            width={220}
-            height={56}
-          />
         </a>
       </div>
 
