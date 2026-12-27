@@ -6,17 +6,11 @@ export function OddslynFeatured() {
     <section id="oddslyn" className="py-24 bg-[#F7F7F7] px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p
-            className="text-sm font-medium text-[#666666] mb-2"
-            style={{ fontFamily: "'Instrument Sans', sans-serif" }}
-          >
-            Featured Web3 Platform
-          </p>
           <h2
             className="text-[32px] sm:text-[44px] md:text-[52px] font-bold text-[#0D0F17] leading-[1.05] tracking-[-0.035em]"
             style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
           >
-            Oddslyn
+            Featured Web3 Platform
           </h2>
         </div>
 
